@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thumbnail Orders — Client</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Your Thumbnail Studio</h1>
+    <nav class="top-nav">
+      <a href="index.html">Order</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Place an Order</h2>
+      <form id="order-form">
+        <label>Creator name<br><input name="creator_name" required></label>
+        <label>Video title<br><input name="video_title" required></label>
+        <label>Images (paste comma-separated URLs)<br><input name="images_links" placeholder="https://... , https://..." /></label>
+        <label>Reference thumbnails (optional)<br><input name="reference_links" placeholder="https://... , https://..." /></label>
+        <label>Short description<br><textarea name="description"></textarea></label>
+        <label>Email<br><input name="email" type="email" required></label>
+        <label>Instagram handle<br><input name="instagram_handle" placeholder="username (without @)"></label>
+
+        <label>Delivery option<br>
+          <select name="delivery_option" id="delivery_option">
+            <option value="normal">Normal</option>
+            <option value="custom">Custom</option>
+            <option value="express">Express</option>
+          </select>
+        </label>
+
+        <div id="custom-time-wrapper" style="display:none">
+          <label>Custom due time (ISO format or pick)<br><input name="custom_due_time" placeholder="2025-12-31T18:00:00Z"></label>
+          <small>Choose a time at least 1 hour from now</small>
+        </div>
+
+        <label>Amount (optional)<br><input name="amount" type="number" step="0.01"></label>
+
+        <button type="submit">Place Order</button>
+      </form>
+      <div id="order-result" class="result"></div>
+    </section>
+
+    <section class="card">
+      <h2>Check Order Status</h2>
+      <form id="lookup-form">
+        <input id="lookup-id" placeholder="Order ID (eg. THMB-2025...)" required>
+        <button type="submit">Lookup</button>
+      </form>
+      <pre id="lookup-result" class="result"></pre>
+    </section>
+  </main>
+
+  <script src="order.js"></script>
+</body>
+</html>

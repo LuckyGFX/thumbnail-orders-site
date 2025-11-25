@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thumbnail Orders — Admin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Admin Dashboard</h1>
+    <nav class="top-nav">
+      <a href="index.html">Order</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Quick Admin Actions</h2>
+      <p>Enter Order ID to mark as completed (this uses the admin token).</p>
+      <label>Order ID<br><input id="admin-order-id"></label>
+      <label>G-Drive link<br><input id="admin-gdrive-link"></label>
+      <label>Admin notes<br><input id="admin-notes"></label>
+      <button id="btn-mark">Mark Completed</button>
+      <div id="admin-result" class="result"></div>
+    </section>
+
+    <section class="card">
+      <h2>Orders (basic)</h2>
+      <p>Use Order Lookup on the client page or open the Sheet to view the full list.</p>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
